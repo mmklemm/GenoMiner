@@ -1,0 +1,21 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "genominer"
+version = "1.1.0"
+description = "Aggregate public annotation for a human gene or variant."
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+  "requests>=2.31",
+  "alphagenome>=0.10",
+]
+
+[project.scripts]
+genominer = "genominer:main"
+genominer-gui = "genominer_gui:main"
+
+[tool.setuptools]
+py-modules = ["genominer", "genominer_gui"]
