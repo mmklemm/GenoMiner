@@ -1,4 +1,4 @@
-[README.md](https://github.com/user-attachments/files/36129314/README.md)
+[README.md](https://github.com/user-attachments/files/36129582/README.md)
 # GenoMiner
 
 Pulls Ensembl VEP (including AlphaMissense, SIFT, PolyPhen, CADD, SpliceAI), gnomAD, UniProt, GTEx, STRING, ClinVar, HPO, OMIM cross-references, and AlphaGenome Atlas scores for a variant or gene.
@@ -81,11 +81,24 @@ eval "$(/opt/homebrew/bin/brew shellenv)"
 brew --version
 ```
 
-Then install a good Python:
+Then install a good Python **with Tk support**:
 
 ```bash
 brew install python@3.12
+brew install python-tk@3.12
 ```
+
+### ModuleNotFoundError: No module named '_tkinter' (Homebrew Python)
+
+Homebrew’s Python does not include Tk by default. After installing Python, run:
+
+```bash
+brew install python-tk@3.12
+```
+
+Then try launching the GUI again. If the `python-tk@3.12` formula is unavailable, try `brew install python-tk` or `brew reinstall python@3.12`.
+
+**Alternative:** Use the official Python installer from python.org (it includes Tk). Download the Python 3.12 macOS installer from https://www.python.org/downloads/, install it, then create a new virtual environment with that Python.
 
 ### Installing Python without Homebrew
 
@@ -100,7 +113,8 @@ Then use `python3.12` to create your virtual environment as shown above.
 | `Failed building wheel for h5py` | You are almost certainly on Python 3.15 (or another very new version). Switch to Python 3.12 or 3.13. |
 | `alphagenome` fails to install | Use Python 3.11–3.13. On 3.10 try `pip install "alphagenome==0.10.0"`. AlphaGenome is optional — the rest of GenoMiner works without it. |
 | `genominer-gui: command not found` | Activate your virtual environment, or run `python genominer_gui.py` from the project folder. |
-| tkinter / “No module named '_tkinter'” (Linux) | Install the system package: `sudo apt install python3-tk` (Ubuntu/Debian) or equivalent. |
+| `ModuleNotFoundError: No module named '_tkinter'` (macOS + Homebrew) | Run `brew install python-tk@3.12` (or `brew install python-tk`). See the macOS notes section. |
+| `ModuleNotFoundError: No module named '_tkinter'` (Linux) | Install the system package: `sudo apt install python3-tk` (Ubuntu/Debian) or equivalent. |
 | Window flashes and closes (Windows) | Open Command Prompt, `cd` to the folder, and run `python genominer_gui.py` so you can see the full error. |
 
 ## Optional keys
